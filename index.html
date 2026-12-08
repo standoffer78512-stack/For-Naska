@@ -9,15 +9,15 @@
 
   :root {
     --bg-cream: #f8f1e9;
-    --bg-warm: #efe2d3;
-    --cappuccino: #4e342e;
-    --latte: #795548;
-    --caramel: #d7a86e;
-    --gold: #ffca28;
+    --bg-latte: #efe3d5;
+    --cappuccino: #5c3d2e;
+    --dark-coffee: #3b261c;
+    --soft-brown: #8c6a58;
+    --cream-card: #fffcf8;
+    --gold: #f4b942;
+    --minion-yellow: #ffd43b;
     --minion-blue: #3b6998;
-    --card-bg: #fffcf8;
-    --text-main: #3e2723;
-    --text-soft: #6d4c41;
+    --blush: #f2a29b;
   }
 
   * {
@@ -29,8 +29,8 @@
 
   body {
     font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: radial-gradient(circle at top, #fdf8f2 0%, var(--bg-warm) 100%);
-    color: var(--text-main);
+    background: radial-gradient(circle at top, var(--bg-cream) 0%, var(--bg-latte) 100%);
+    color: var(--dark-coffee);
     min-height: 100dvh;
     display: flex;
     align-items: center;
@@ -39,28 +39,25 @@
     position: relative;
   }
 
-  /* Кнопка управления музыкой */
-  #music-btn {
+  /* Кнопка звука */
+  #sound-btn {
     position: fixed;
     top: 16px;
     right: 16px;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: rgba(255, 252, 248, 0.9);
-    border: 1px solid rgba(121, 85, 72, 0.2);
-    box-shadow: 0 4px 14px rgba(78, 52, 46, 0.12);
-    font-size: 18px;
+    z-index: 50;
+    background: rgba(255, 252, 248, 0.88);
+    border: 1px solid rgba(92, 61, 46, 0.18);
+    border-radius: 99px;
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cappuccino);
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(59, 38, 28, 0.08);
     display: none;
     align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 50;
-    transition: transform 0.2s;
-  }
-
-  #music-btn:active {
-    transform: scale(0.92);
+    gap: 5px;
+    backdrop-filter: blur(6px);
   }
 
   /* Экран 1: Уютный конверт */
@@ -79,13 +76,13 @@
     font-family: 'Caveat', cursive;
     font-size: 28px;
     color: var(--cappuccino);
-    margin-bottom: 26px;
-    animation: pulseText 2s ease-in-out infinite;
+    margin-bottom: 24px;
+    animation: pulseText 2.2s ease-in-out infinite;
   }
 
   @keyframes pulseText {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
+    0%, 100% { transform: translateY(0); opacity: 0.85; }
+    50% { transform: translateY(-4px); opacity: 1; }
   }
 
   .envelope-wrapper {
@@ -93,68 +90,83 @@
     width: 280px;
     height: 185px;
     cursor: pointer;
-    margin-top: 20px;
+    transition: transform 0.3s ease;
+  }
+
+  .envelope-wrapper:hover {
+    transform: scale(1.03);
   }
 
   .envelope-back {
     position: absolute;
     inset: 0;
-    background: #c8a27c;
+    background: #d7beaa;
     border-radius: 14px;
-    box-shadow: 0 18px 40px rgba(78, 52, 46, 0.22);
+    box-shadow: 0 18px 38px rgba(59, 38, 28, 0.18);
   }
 
   .letter-preview {
     position: absolute;
     left: 16px;
     right: 16px;
-    bottom: 14px;
-    height: 150px;
-    background: var(--card-bg);
+    bottom: 12px;
+    height: 155px;
+    background: var(--cream-card);
     border-radius: 10px;
     padding: 16px 12px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s 0.25s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s 0.25s;
     z-index: 2;
   }
 
   .letter-preview-title {
     font-family: 'Caveat', cursive;
-    font-size: 26px;
+    font-size: 25px;
     font-weight: 700;
     color: var(--cappuccino);
-    margin-top: 4px;
+    margin-bottom: 4px;
   }
 
   .letter-preview-sub {
-    font-size: 12.5px;
-    color: var(--text-soft);
-    margin-top: 4px;
+    font-size: 12px;
+    color: var(--soft-brown);
   }
 
-  .envelope-pocket {
+  .envelope-front {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, #deb892 0%, #cfa57e 100%);
-    clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
-    border-radius: 0 0 14px 14px;
     z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 14px;
+  }
+
+  .envelope-front::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-left: 140px solid #e4ceb9;
+    border-right: 140px solid #dfC5ae;
+    border-top: 95px solid transparent;
+    border-bottom: 90px solid #ebd7c5;
   }
 
   .envelope-flap {
     position: absolute;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 105px;
-    background: linear-gradient(180deg, #e7c6a5 0%, #d9b28c 100%);
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    transform-origin: top center;
-    transition: transform 0.55s ease, z-index 0s 0.25s;
+    width: 0;
+    height: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 105px solid #cbb09a;
+    transform-origin: top;
+    transition: transform 0.55s ease;
     z-index: 4;
   }
 
@@ -162,21 +174,22 @@
     position: absolute;
     top: 82px;
     left: 50%;
-    transform: translate(-50%, -50%);
-    width: 48px;
-    height: 48px;
-    background: radial-gradient(circle at 30% 30%, #a93226, #78281f);
+    transform: translateX(-50%);
+    width: 44px;
+    height: 44px;
+    background: radial-gradient(circle at 30% 30%, #c95b4b, #9e3b2d);
     border-radius: 50%;
+    z-index: 5;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
+    color: #fff8f0;
     font-size: 18px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.28);
-    z-index: 5;
+    box-shadow: 0 4px 10px rgba(100, 30, 20, 0.35);
     transition: opacity 0.3s ease, transform 0.3s ease;
   }
 
+  /* Анимация открытия конверта */
   .envelope-wrapper.opened .envelope-flap {
     transform: rotateX(180deg);
     z-index: 1;
@@ -184,53 +197,47 @@
 
   .envelope-wrapper.opened .wax-seal {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.6);
+    transform: translateX(-50%) scale(0.7);
   }
 
   .envelope-wrapper.opened .letter-preview {
-    transform: translateY(-95px);
+    transform: translateY(-78px);
     z-index: 6;
   }
 
   /* Экран 2: Слайды */
-  #slides-screen {
+  #slides-container {
     display: none;
     width: 100%;
-    max-width: 420px;
+    max-width: 410px;
     padding: 16px;
     z-index: 10;
-    animation: cardAppear 0.65s ease forwards;
-  }
-
-  @keyframes cardAppear {
-    from { opacity: 0; transform: scale(0.95) translateY(15px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
   }
 
   .story-card {
-    background: var(--card-bg);
+    background: var(--cream-card);
+    border: 1px solid rgba(92, 61, 46, 0.12);
     border-radius: 28px;
     padding: 18px 20px 22px;
-    box-shadow: 0 20px 50px rgba(78, 52, 46, 0.16);
-    border: 1px solid rgba(215, 168, 110, 0.35);
-    min-height: 520px;
+    box-shadow: 0 22px 50px rgba(59, 38, 28, 0.14);
+    min-height: 515px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     position: relative;
   }
 
-  /* Полоски прогресса сверху */
+  /* Полоски прогресса как в Stories */
   .progress-bars {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
     gap: 6px;
     margin-bottom: 18px;
   }
 
-  .p-segment {
-    flex: 1;
+  .p-bar {
     height: 4px;
-    background: rgba(121, 85, 72, 0.18);
+    background: rgba(92, 61, 46, 0.15);
     border-radius: 99px;
     overflow: hidden;
   }
@@ -238,24 +245,24 @@
   .p-fill {
     height: 100%;
     width: 0%;
-    background: var(--latte);
+    background: var(--cappuccino);
     border-radius: 99px;
     transition: width 0.3s ease;
   }
 
-  .p-segment.active .p-fill,
-  .p-segment.done .p-fill {
+  .p-bar.done .p-fill,
+  .p-bar.active .p-fill {
     width: 100%;
   }
 
   .slide {
     display: none;
-    flex: 1;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
     text-align: center;
-    animation: slideFade 0.4s ease;
+    flex: 1;
+    justify-content: center;
+    animation: slideFade 0.45s ease;
   }
 
   .slide.active {
@@ -263,47 +270,59 @@
   }
 
   @keyframes slideFade {
-    from { opacity: 0; transform: translateX(10px); }
-    to { opacity: 1; transform: translateX(0); }
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
-  .handwritten-title {
+  .handwritten {
     font-family: 'Caveat', cursive;
-    font-size: 33px;
+    font-size: 31px;
     font-weight: 700;
     color: var(--cappuccino);
     line-height: 1.15;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+  }
+
+  .subtitle-pill {
+    display: inline-block;
+    background: #f3e6d8;
+    color: var(--cappuccino);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 13px;
+    border-radius: 99px;
+    margin-bottom: 14px;
   }
 
   .body-text {
     font-size: 15px;
-    line-height: 1.62;
-    color: var(--text-soft);
-    margin-bottom: 16px;
+    line-height: 1.6;
+    color: #533a2d;
+    margin-bottom: 14px;
   }
 
   /* Милый миньон без кофе */
   .minion-wrap {
-    margin: 6px auto 16px;
-    width: 90px;
-    height: 120px;
-    animation: floatMinion 3s ease-in-out infinite;
+    margin: 6px auto 14px;
+    width: 96px;
+    height: 126px;
+    position: relative;
+    animation: gentleBob 3s ease-in-out infinite;
   }
 
-  @keyframes floatMinion {
+  @keyframes gentleBob {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-6px); }
   }
 
   .minion-body {
-    width: 72px;
-    height: 104px;
-    background: linear-gradient(180deg, #ffe57f 0%, #ffd54f 100%);
-    border-radius: 36px 36px 26px 26px;
-    margin: 8px auto 0;
+    width: 76px;
+    height: 110px;
+    background: linear-gradient(180deg, #ffe066 0%, var(--minion-yellow) 100%);
+    border-radius: 38px 38px 28px 28px;
+    margin: 10px auto 0;
     position: relative;
-    box-shadow: inset -5px -5px 12px rgba(212, 160, 23, 0.25), 0 8px 18px rgba(78, 52, 46, 0.14);
+    box-shadow: inset -5px -5px 12px rgba(210, 145, 0, 0.22), 0 10px 20px rgba(92, 61, 46, 0.16);
     overflow: hidden;
   }
 
@@ -312,45 +331,45 @@
     top: 1px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 12px;
-    color: #3e2723;
+    font-size: 13px;
+    color: #3b261c;
     letter-spacing: 2px;
     font-weight: 800;
   }
 
-  .goggle-strap {
+  .goggle-band {
     position: absolute;
-    top: 26px;
+    top: 28px;
     width: 100%;
-    height: 9px;
-    background: #4e342e;
+    height: 10px;
+    background: #495057;
   }
 
-  .goggle {
+  .goggle-lens {
     position: absolute;
-    top: 15px;
+    top: 16px;
     left: 50%;
     transform: translateX(-50%);
-    width: 33px;
-    height: 33px;
+    width: 36px;
+    height: 36px;
     background: #fff;
-    border: 4px solid #cfd8dc;
+    border: 5px solid #ced4da;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
   }
 
-  .pupil {
-    width: 12px;
-    height: 12px;
-    background: #5d4037;
+  .brown-eye {
+    width: 14px;
+    height: 14px;
+    background: #5c3822;
     border-radius: 50%;
     position: relative;
   }
 
-  .pupil::after {
+  .brown-eye::after {
     content: '';
     width: 4px;
     height: 4px;
@@ -361,79 +380,81 @@
     left: 2px;
   }
 
-  .blush-left, .blush-right {
+  .cheek {
     position: absolute;
-    top: 48px;
+    top: 49px;
     width: 10px;
     height: 6px;
-    background: rgba(255, 138, 128, 0.55);
+    background: var(--blush);
     border-radius: 50%;
+    opacity: 0.75;
   }
-  .blush-left { left: 11px; }
-  .blush-right { right: 11px; }
+  .cheek.left { left: 12px; }
+  .cheek.right { right: 12px; }
 
-  .minion-smile {
+  .cute-smile {
     position: absolute;
-    top: 50px;
+    top: 53px;
     left: 50%;
     transform: translateX(-50%);
     width: 20px;
     height: 9px;
-    border-bottom: 2.5px solid #5d4037;
+    border-bottom: 2.5px solid #5c3d2e;
     border-radius: 0 0 12px 12px;
   }
 
-  .overalls {
+  .denim {
     position: absolute;
     bottom: 0;
     width: 100%;
-    height: 34px;
+    height: 36px;
     background: var(--minion-blue);
-    border-top: 2px dashed #90caf9;
+    border-top: 2px dashed #a5d8ff;
   }
 
   .pocket {
-    width: 18px;
+    width: 20px;
     height: 14px;
-    border: 1.5px solid #90caf9;
-    border-radius: 0 0 7px 7px;
-    margin: 6px auto 0;
+    border: 1.5px solid #a5d8ff;
+    border-radius: 0 0 8px 8px;
+    margin: 7px auto 0;
   }
 
   /* Теги на 2 слайде */
-  .tags-grid {
+  .vibe-grid {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px;
-    margin: 8px 0 12px;
+    margin-top: 6px;
   }
 
-  .cozy-tag {
+  .vibe-tag {
     background: #f5ebe0;
-    border: 1px solid #e3d5ca;
-    color: var(--cappuccino);
+    border: 1px solid rgba(92, 61, 46, 0.14);
+    color: var(--dark-coffee);
+    font-size: 13px;
+    font-weight: 700;
     padding: 8px 13px;
     border-radius: 14px;
-    font-size: 13.5px;
-    font-weight: 700;
+    box-shadow: 0 3px 8px rgba(92, 61, 46, 0.05);
   }
 
   /* Таймер на 3 слайде */
-  .timer-card {
-    width: 100%;
-    background: #f7efe6;
-    border: 1px solid #e6d5c3;
+  .cozy-timer {
+    background: #f6ede4;
+    border: 1px solid rgba(92, 61, 46, 0.14);
     border-radius: 18px;
     padding: 14px 10px;
-    margin: 6px 0 10px;
+    width: 100%;
+    margin-top: 4px;
   }
 
   .timer-caption {
     font-size: 12px;
-    color: var(--text-soft);
-    margin-bottom: 10px;
     font-weight: 700;
+    color: var(--soft-brown);
+    margin-bottom: 10px;
   }
 
   .timer-row {
@@ -442,73 +463,80 @@
     gap: 6px;
   }
 
-  .t-cell {
+  .timer-cell {
     background: #fffcf8;
     border-radius: 12px;
-    padding: 8px 4px;
-    box-shadow: 0 2px 6px rgba(78, 52, 46, 0.06);
+    padding: 8px 2px;
+    box-shadow: 0 2px 6px rgba(92, 61, 46, 0.06);
   }
 
-  .t-val {
-    font-size: 19px;
+  .timer-val {
+    font-size: 18px;
     font-weight: 800;
     color: var(--cappuccino);
   }
 
-  .t-lbl {
+  .timer-lbl {
     font-size: 11px;
-    color: #8d6e63;
+    color: var(--soft-brown);
   }
 
-  /* Записка-стикер на 4 слайде */
+  /* Стикер-записка на 4 слайде */
   .sticky-note {
     background: #fff8d6;
-    border: 1px solid #f3e096;
+    border: 1px solid #f0df9c;
     border-radius: 18px;
-    padding: 20px 16px;
-    box-shadow: 0 10px 25px rgba(212, 160, 23, 0.14);
-    transform: rotate(-1.5deg);
-    margin: 10px 0;
+    padding: 20px 18px;
+    box-shadow: 0 10px 24px rgba(140, 106, 88, 0.12);
+    transform: rotate(-1.2deg);
+    position: relative;
+    margin: 6px 0;
   }
 
-  .sticky-note p {
-    font-size: 15px;
-    line-height: 1.6;
-    color: #4e342e;
-  }
-
-  /* Финальный вопрос на 5 слайде */
-  .love-header {
-    font-family: 'Caveat', cursive;
-    font-size: 36px;
-    font-weight: 700;
-    color: #8d493a;
+  .sticky-pin {
+    font-size: 20px;
     margin-bottom: 6px;
   }
 
-  .invite-box {
-    width: 100%;
-    background: #f9f2ea;
-    border: 1px solid #e5d2be;
+  .sticky-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4a3525;
+  }
+
+  /* Финальный 5 слайд */
+  .love-title {
+    font-family: 'Caveat', cursive;
+    font-size: 36px;
+    font-weight: 700;
+    color: #b5483a;
+    margin-bottom: 6px;
+  }
+
+  .invite-card {
+    background: #f6ede4;
+    border: 1px solid rgba(92, 61, 46, 0.15);
     border-radius: 20px;
     padding: 16px 14px;
+    width: 100%;
     margin-top: 6px;
   }
 
-  .invite-title {
+  .invite-q {
     font-size: 16px;
     font-weight: 800;
-    color: var(--cappuccino);
-    margin-bottom: 5px;
+    color: var(--dark-coffee);
+    margin-bottom: 6px;
   }
 
   .invite-sub {
     font-size: 13px;
-    color: var(--text-soft);
+    color: var(--soft-brown);
     margin-bottom: 14px;
+    line-height: 1.45;
   }
 
-  .choice-btns {
+  .choice-row {
     display: flex;
     justify-content: center;
     gap: 10px;
@@ -517,54 +545,57 @@
   }
 
   .btn-yes {
-    background: linear-gradient(135deg, #ffd54f, #ffb74d);
-    color: #3e2723;
+    background: linear-gradient(135deg, #6f4e37, #5c3d2e);
+    color: #fffcf8;
     border: none;
-    border-radius: 14px;
-    padding: 11px 20px;
+    border-radius: 13px;
+    padding: 12px 20px;
     font-family: 'Nunito', sans-serif;
     font-weight: 800;
     font-size: 14.5px;
     cursor: pointer;
-    box-shadow: 0 6px 16px rgba(255, 183, 77, 0.35);
+    box-shadow: 0 6px 16px rgba(92, 61, 46, 0.25);
+    transition: transform 0.2s;
   }
 
+  .btn-yes:active { transform: scale(0.95); }
+
   .btn-no {
-    background: #efe2d3;
-    color: #6d4c41;
-    border: 1px solid #d7c0a8;
-    border-radius: 14px;
-    padding: 11px 16px;
+    background: #e6d6c6;
+    color: #6b4e3d;
+    border: none;
+    border-radius: 13px;
+    padding: 12px 16px;
     font-family: 'Nunito', sans-serif;
     font-weight: 700;
     font-size: 14px;
     cursor: pointer;
-    transition: transform 0.18s ease;
+    transition: all 0.18s ease;
     position: relative;
   }
 
-  #final-msg {
+  #yes-result {
     display: none;
     margin-top: 12px;
     background: #fffcf8;
-    border: 1px solid #e0c8b0;
+    border: 1px solid rgba(92, 61, 46, 0.18);
     border-radius: 14px;
-    padding: 12px;
+    padding: 13px;
     font-size: 13.5px;
     line-height: 1.5;
-    color: var(--text-main);
+    color: var(--dark-coffee);
     text-align: left;
   }
 
-  .tg-gift-note {
+  .tg-bonus {
     margin-top: 8px;
     padding-top: 8px;
-    border-top: 1px dashed #d7b89c;
-    color: #8d493a;
+    border-top: 1px dashed rgba(92, 61, 46, 0.22);
     font-weight: 700;
+    color: #8c4a27;
   }
 
-  /* Навигация снизу */
+  /* Навигация слайдов */
   .nav-row {
     display: flex;
     justify-content: space-between;
@@ -574,23 +605,21 @@
   }
 
   .nav-btn {
-    padding: 11px 18px;
-    border-radius: 14px;
     border: none;
+    border-radius: 13px;
+    padding: 11px 18px;
     font-family: 'Nunito', sans-serif;
     font-weight: 800;
     font-size: 14px;
     cursor: pointer;
-    transition: opacity 0.2s;
+    transition: opacity 0.2s, transform 0.15s;
   }
+
+  .nav-btn:active { transform: scale(0.96); }
 
   .nav-prev {
-    background: #f2e6d8;
-    color: var(--text-soft);
-  }
-
-  .nav-prev.hidden {
-    visibility: hidden;
+    background: #efe3d5;
+    color: var(--cappuccino);
   }
 
   .nav-next {
@@ -599,22 +628,23 @@
     margin-left: auto;
   }
 
-  .nav-next.hidden {
-    display: none;
+  .nav-btn.hidden {
+    visibility: hidden;
+    pointer-events: none;
   }
 
   /* Падающие сердечки и цветочки */
-  .petal {
+  .float-petal {
     position: fixed;
-    top: -30px;
+    top: -35px;
     font-size: 18px;
     pointer-events: none;
     z-index: 1;
-    animation: drift linear forwards;
+    animation: driftDown linear forwards;
     opacity: 0.7;
   }
 
-  @keyframes drift {
+  @keyframes driftDown {
     to {
       transform: translateY(108vh) rotate(320deg);
     }
@@ -623,123 +653,124 @@
 </head>
 <body>
 
-  <!-- Фоновая песня (играет тихо на фоне) -->
-  <audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
+  <audio id="bg-music" src="song.mp3" loop preload="auto" playsinline></audio>
 
-  <!-- Кнопка звука -->
-  <button id="music-btn" onclick="toggleMusic()" title="Звук">🎵</button>
+  <button id="sound-btn" onclick="toggleMusic()">🎵 Музыка: вкл</button>
 
   <!-- Экран 1: Конверт -->
   <div id="envelope-screen">
-    <div class="env-hint">Нажми на конвертик 🤍</div>
+    <div class="env-hint">Нажми на конвертик, Настя 🤍</div>
     <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
       <div class="envelope-back"></div>
       <div class="letter-preview">
         <div class="letter-preview-title">Для Насти 🤍</div>
         <div class="letter-preview-sub">маленький сюрприз внутри...</div>
       </div>
-      <div class="envelope-pocket"></div>
+      <div class="envelope-front"></div>
       <div class="envelope-flap"></div>
       <div class="wax-seal">🤍</div>
     </div>
   </div>
 
   <!-- Экран 2: Слайды -->
-  <div id="slides-screen">
+  <div id="slides-container">
     <div class="story-card">
       <div class="progress-bars">
-        <div class="p-segment active"><div class="p-fill"></div></div>
-        <div class="p-segment"><div class="p-fill"></div></div>
-        <div class="p-segment"><div class="p-fill"></div></div>
-        <div class="p-segment"><div class="p-fill"></div></div>
-        <div class="p-segment"><div class="p-fill"></div></div>
+        <div class="p-bar active" id="bar-0"><div class="p-fill"></div></div>
+        <div class="p-bar" id="bar-1"><div class="p-fill"></div></div>
+        <div class="p-bar" id="bar-2"><div class="p-fill"></div></div>
+        <div class="p-bar" id="bar-3"><div class="p-fill"></div></div>
+        <div class="p-bar" id="bar-4"><div class="p-fill"></div></div>
       </div>
 
       <!-- Слайд 1 -->
-      <div class="slide active">
+      <div class="slide active" id="slide-0">
+        <div class="subtitle-pill">✨ Cappuccino &amp; Summer Edition</div>
         <div class="minion-wrap">
           <div class="minion-hair">\|/</div>
           <div class="minion-body">
-            <div class="goggle-strap"></div>
-            <div class="goggle"><div class="pupil"></div></div>
-            <div class="blush-left"></div>
-            <div class="blush-right"></div>
-            <div class="minion-smile"></div>
-            <div class="overalls"><div class="pocket"></div></div>
+            <div class="goggle-band"></div>
+            <div class="goggle-lens"><div class="brown-eye"></div></div>
+            <div class="cheek left"></div>
+            <div class="cheek right"></div>
+            <div class="cute-smile"></div>
+            <div class="denim"><div class="pocket"></div></div>
           </div>
         </div>
-        <div class="handwritten-title">Настя, привет 🤍</div>
+        <div class="handwritten">Привет, моя хорошая 🤍</div>
         <p class="body-text">
-          Я решил сделать для тебя небольшую уютную открытку в твоём любимом кофейном оттенке — чтобы просто напомнить, какая ты классная и как сильно я ценю наше время вместе.
+          Сделал для тебя эту маленькую уютную открытку в твоём любимом оттенке капучино.<br><br>
+          Листай дальше — там пара тёплых слов про нас 😊
         </p>
       </div>
 
       <!-- Слайд 2 -->
-      <div class="slide">
-        <div class="handwritten-title">Твой особенный вайб ✨</div>
+      <div class="slide" id="slide-1">
+        <div class="handwritten">Твой особенный вайб ✨</div>
         <p class="body-text">Маленькие детали, которые так тебе идут:</p>
-        <div class="tags-grid">
-          <div class="cozy-tag">☕ Кофе и капучино</div>
-          <div class="cozy-tag">🤍 Белые розы</div>
-          <div class="cozy-tag">🤎 Наши карие глаза</div>
-          <div class="cozy-tag">🥣 Любимый творог</div>
-          <div class="cozy-tag">☀️ Тёплое лето</div>
-          <div class="cozy-tag">🤗 Обнимашки</div>
-          <div class="cozy-tag">🍌 Миньоны</div>
+        <div class="vibe-grid">
+          <div class="vibe-tag">☕ Кофе и капучино</div>
+          <div class="vibe-tag">🤍 Белые розы</div>
+          <div class="vibe-tag">👀 Карие глаза (как у меня)</div>
+          <div class="vibe-tag">🥣 Любимый творог</div>
+          <div class="vibe-tag">☀️ Тёплое лето</div>
+          <div class="vibe-tag">🤗 Самые уютные обнимашки</div>
+          <div class="vibe-tag">🍌 Миньоны</div>
         </div>
       </div>
 
       <!-- Слайд 3 -->
-      <div class="slide">
-        <div class="handwritten-title">Наша маленькая история 🤍</div>
+      <div class="slide" id="slide-2">
+        <div class="handwritten">Наша маленькая история 🤍</div>
         <p class="body-text">
-          Официально мы вместе с <b>29 ноября</b>, но мне кажется, что всё началось ещё раньше — с первых долгих разговоров и твоих объятий, после которых на душе сразу становится лето. И здорово, что впереди у нас ещё столько всего...
+          Официально мы вместе с <b>29 ноября</b>, но мне кажется, что всё началось ещё раньше — с первых долгих разговоров и твоих объятий, после которых на душе сразу становится лето. И это только начало, ведь впереди у нас ещё столько всего...
         </p>
-        <div class="timer-card">
-          <div class="timer-caption">С 29 ноября 23:10 прошло уже:</div>
+        <div class="cozy-timer">
+          <div class="timer-caption">⏱ С 29 ноября (23:10) прошло уже:</div>
           <div class="timer-row">
-            <div class="t-cell"><div class="t-val" id="d">0</div><div class="t-lbl">дней</div></div>
-            <div class="t-cell"><div class="t-val" id="h">0</div><div class="t-lbl">часов</div></div>
-            <div class="t-cell"><div class="t-val" id="m">0</div><div class="t-lbl">минут</div></div>
-            <div class="t-cell"><div class="t-val" id="s">0</div><div class="t-lbl">секунд</div></div>
+            <div class="timer-cell"><div class="timer-val" id="d-val">0</div><div class="timer-lbl">дней</div></div>
+            <div class="timer-cell"><div class="timer-val" id="h-val">0</div><div class="timer-lbl">часов</div></div>
+            <div class="timer-cell"><div class="timer-val" id="m-val">0</div><div class="timer-lbl">минут</div></div>
+            <div class="timer-cell"><div class="timer-val" id="s-val">0</div><div class="timer-lbl">секунд</div></div>
           </div>
         </div>
       </div>
 
       <!-- Слайд 4 -->
-      <div class="slide">
-        <div class="handwritten-title">Маленькая записка 💌</div>
+      <div class="slide" id="slide-3">
+        <div class="handwritten">Секретная записка 📌</div>
         <div class="sticky-note">
-          <p>
-            Даже если вокруг порой происходит какая-то <b>«хуйня собачка»</b> — рядом с тобой всё сразу становится спокойным и тёплым 🐶💛<br><br>
-            С меня белые розы, вкусный творог и безлимит на самые крепкие обнимашки!
+          <div class="sticky-pin">🐶💛</div>
+          <p class="sticky-text">
+            Даже если вокруг происходит какая-то <b>«хуйня собачка»</b> — рядом с тобой всё сразу становится на свои места.<br><br>
+            С меня белые розы, вкусный капучино, творог и безлимит на самые тёплые обнимашки!
           </p>
         </div>
       </div>
 
       <!-- Слайд 5 -->
-      <div class="slide">
-        <div class="love-header">Я тебя люблю 🤍</div>
-        <p class="body-text" style="margin-bottom: 10px;">
-          Очень жду, когда ты приедешь 24-го, чтобы наконец увидеть тебя и обнять.
-        </p>
-        <div class="invite-box">
-          <div class="invite-title">Пойдём гулять 25–31 декабря? 🎄</div>
-          <div class="invite-sub">Выберем любой день, когда ты будешь свободна!</div>
-          <div class="choice-btns" id="choice-area">
-            <button class="btn-yes" onclick="acceptInvite()">Конечно, пойдём! 💛</button>
-            <button class="btn-no" id="no-btn">Не-а</button>
+      <div class="slide" id="slide-4">
+        <div class="love-title">Я тебя люблю 🤍</div>
+        <div class="invite-card">
+          <div class="invite-q">Пойдём гулять 25–31 декабря? 🎄</div>
+          <div class="invite-sub">
+            Знаю, что ты приедешь 24-го, так что выберем день, когда тебе будет удобно!
           </div>
-          <div id="final-msg">
-            <b>Ура, договорились! 🥰</b><br>
-            Как приедешь 24-го — пиши, в какой день удобнее. Буду ждать тебя у себя, чтобы обнять, посмотреть какой-нибудь фильмец или приготовить что-нибудь вкусное 🤍
-            <div class="tg-gift-note">
-              👀 P.S. Загляни в свой профиль в Telegram — там тебя уже ждёт кое-кто жёлтый в оттенке Cappuccino 🧁💛
+          <div class="choice-row" id="choice-box">
+            <button class="btn-yes" onclick="acceptInvite()">Конечно, пойдём! 🤍</button>
+            <button class="btn-no" id="runaway-btn">Не-а</button>
+          </div>
+          <div id="yes-result">
+            🎉 <b>Ура, договорились!</b><br>
+            Как приедешь 24-го — пиши, в какой день удобнее. Посидим у меня, посмотрим какой-нибудь фильмец или приготовим что-нибудь вкусное 🤍
+            <div class="tg-bonus">
+              👀 P.S. Загляни в свой профиль в Telegram — там тебя уже ждёт маленький миньон в оттенке Cappuccino 🧁💛
             </div>
           </div>
         </div>
       </div>
 
+      <!-- Кнопки переключения -->
       <div class="nav-row">
         <button class="nav-btn nav-prev hidden" id="prev-btn" onclick="changeSlide(-1)">← Назад</button>
         <button class="nav-btn nav-next" id="next-btn" onclick="changeSlide(1)">Дальше →</button>
@@ -748,36 +779,73 @@
   </div>
 
 <script>
-  const bgMusic = document.getElementById('bg-music');
-  const musicBtn = document.getElementById('music-btn');
+  let currentSlide = 0;
+  const totalSlides = 5;
   let isPlaying = false;
+  let audioCtx = null;
+  let gainNode = null;
+  let sourceConnected = false;
 
-  // Настраиваем тихую фоновую громкость (18%)
-  bgMusic.volume = 0.18;
+  const bgMusic = document.getElementById('bg-music');
 
-  function startBackgroundMusic() {
-    bgMusic.volume = 0.18;
-    bgMusic.play().then(() => {
-      isPlaying = true;
-      musicBtn.textContent = '🎵';
-    }).catch(() => {
-      isPlaying = false;
-      musicBtn.textContent = '🔇';
-    });
+  // Мягкое фоновое воспроизведение через Web Audio GainNode (работает даже на iPhone)
+  function startSoftBackgroundMusic() {
+    if (!bgMusic) return;
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx && AudioContextClass) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      if (audioCtx && !sourceConnected) {
+        const track = audioCtx.createMediaElementSource(bgMusic);
+        gainNode = audioCtx.createGain();
+        gainNode.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        track.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        sourceConnected = true;
+      }
+
+      bgMusic.volume = 0.06;
+      const playPromise = bgMusic.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          isPlaying = true;
+          if (gainNode && audioCtx) {
+            gainNode.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 1.5);
+          }
+          updateSoundBtn();
+        }).catch(() => {
+          isPlaying = false;
+          updateSoundBtn();
+        });
+      }
+    } catch (e) {
+      bgMusic.volume = 0.06;
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        updateSoundBtn();
+      }).catch(() => {});
+    }
+  }
+
+  function updateSoundBtn() {
+    const btn = document.getElementById('sound-btn');
+    btn.textContent = isPlaying ? '🎵 Музыка: вкл' : '🔇 Музыка: выкл';
   }
 
   function toggleMusic() {
+    if (!bgMusic) return;
     if (isPlaying) {
       bgMusic.pause();
       isPlaying = false;
-      musicBtn.textContent = '🔇';
     } else {
-      bgMusic.volume = 0.18;
-      bgMusic.play().then(() => {
-        isPlaying = true;
-        musicBtn.textContent = '🎵';
-      }).catch(() => {});
+      startSoftBackgroundMusic();
+      isPlaying = true;
     }
+    updateSoundBtn();
   }
 
   function openEnvelope() {
@@ -785,82 +853,90 @@
     if (env.classList.contains('opened')) return;
     env.classList.add('opened');
 
-    startBackgroundMusic();
+    startSoftBackgroundMusic();
 
     setTimeout(() => {
       document.getElementById('envelope-screen').style.display = 'none';
-      document.getElementById('slides-screen').style.display = 'block';
-      musicBtn.style.display = 'flex';
+      document.getElementById('slides-container').style.display = 'block';
+      document.getElementById('sound-btn').style.display = 'flex';
       startPetals();
-    }, 1050);
+    }, 950);
   }
-
-  // Навигация по слайдам
-  let currentSlide = 0;
-  const slides = document.querySelectorAll('.slide');
-  const segments = document.querySelectorAll('.p-segment');
-  const prevBtn = document.getElementById('prev-btn');
-  const nextBtn = document.getElementById('next-btn');
 
   function changeSlide(dir) {
-    slides[currentSlide].classList.remove('active');
-    currentSlide = Math.max(0, Math.min(slides.length - 1, currentSlide + dir));
-    slides[currentSlide].classList.add('active');
+    const next = currentSlide + dir;
+    if (next < 0 || next >= totalSlides) return;
 
-    segments.forEach((seg, idx) => {
-      seg.classList.remove('active', 'done');
-      if (idx < currentSlide) seg.classList.add('done');
-      if (idx === currentSlide) seg.classList.add('active');
-    });
+    document.getElementById('slide-' + currentSlide).classList.remove('active');
+    currentSlide = next;
+    document.getElementById('slide-' + currentSlide).classList.add('active');
 
-    prevBtn.classList.toggle('hidden', currentSlide === 0);
-    nextBtn.classList.toggle('hidden', currentSlide === slides.length - 1);
-  }
+    for (let i = 0; i < totalSlides; i++) {
+      const bar = document.getElementById('bar-' + i);
+      bar.classList.remove('active', 'done');
+      if (i < currentSlide) bar.classList.add('done');
+      if (i === currentSlide) bar.classList.add('active');
+    }
 
-  // Таймер от 29 ноября 2026, 23:10
-  const startDate = new Date('2026-11-29T23:10:00');
-  function updateTimer() {
-    const now = new Date();
-    const diff = Math.max(0, now - startDate);
-    document.getElementById('d').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
-    document.getElementById('h').textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    document.getElementById('m').textContent = Math.floor((diff / (1000 * 60)) % 60);
-    document.getElementById('s').textContent = Math.floor((diff / 1000) % 60);
-  }
-  setInterval(updateTimer, 1000);
-  updateTimer();
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
 
-  // Убегающая кнопка "Не-а"
-  const noBtn = document.getElementById('no-btn');
-  const noTexts = ['Неа 😜', 'Мимо!', 'Не нажмёшь 😅', 'Жми жёлтую 💛'];
-  let noCount = 0;
+    if (currentSlide === 0) {
+      prevBtn.classList.add('hidden');
+    } else {
+      prevBtn.classList.remove('hidden');
+    }
 
-  function dodgeNo(e) {
-    if (e) e.preventDefault();
-    const x = Math.floor(Math.random() * 120) - 60;
-    const y = Math.floor(Math.random() * 70) - 35;
-    noBtn.style.transform = `translate(${x}px, ${y}px)`;
-    noBtn.textContent = noTexts[noCount % noTexts.length];
-    noCount++;
-  }
-
-  noBtn.addEventListener('mouseover', dodgeNo);
-  noBtn.addEventListener('touchstart', dodgeNo);
-  noBtn.addEventListener('click', dodgeNo);
-
-  function acceptInvite() {
-    document.getElementById('choice-area').style.display = 'none';
-    document.getElementById('final-msg').style.display = 'block';
-    for (let i = 0; i < 20; i++) {
-      setTimeout(spawnPetal, i * 70);
+    if (currentSlide === totalSlides - 1) {
+      nextBtn.classList.add('hidden');
+    } else {
+      nextBtn.classList.remove('hidden');
     }
   }
 
-  // Летающие лепестки и сердечки
-  const icons = ['🤍', '☕', '🌹', '💛', '☀️'];
+  // Точный старт: 29 ноября 2026 в 23:10
+  const startDate = new Date('2026-11-29T23:10:00');
+  function updateCounter() {
+    const now = new Date();
+    const diff = Math.max(0, now - startDate);
+    document.getElementById('d-val').textContent = Math.floor(diff / 86400000);
+    document.getElementById('h-val').textContent = Math.floor((diff / 3600000) % 24);
+    document.getElementById('m-val').textContent = Math.floor((diff / 60000) % 60);
+    document.getElementById('s-val').textContent = Math.floor((diff / 1000) % 60);
+  }
+  setInterval(updateCounter, 1000);
+  updateCounter();
+
+  // Убегающая кнопка "Не-а"
+  const runawayBtn = document.getElementById('runaway-btn');
+  const noTexts = ['Неа 😜', 'Мимо!', 'Не поймаешь 😅', 'Жми левую 🤍'];
+  let noCount = 0;
+
+  function dodge(e) {
+    if (e) e.preventDefault();
+    const rx = Math.floor(Math.random() * 120) - 60;
+    const ry = Math.floor(Math.random() * 70) - 35;
+    runawayBtn.style.transform = `translate(${rx}px, ${ry}px)`;
+    runawayBtn.textContent = noTexts[noCount % noTexts.length];
+    noCount++;
+  }
+
+  runawayBtn.addEventListener('mouseover', dodge);
+  runawayBtn.addEventListener('touchstart', dodge);
+  runawayBtn.addEventListener('click', dodge);
+
+  function acceptInvite() {
+    document.getElementById('choice-box').style.display = 'none';
+    document.getElementById('yes-result').style.display = 'block';
+    for (let i = 0; i < 18; i++) {
+      setTimeout(spawnPetal, i * 80);
+    }
+  }
+
+  const icons = ['🤍', '☕', '🌹', '✨', '☀️'];
   function spawnPetal() {
     const el = document.createElement('div');
-    el.className = 'petal';
+    el.className = 'float-petal';
     el.textContent = icons[Math.floor(Math.random() * icons.length)];
     el.style.left = Math.random() * 94 + 'vw';
     el.style.animationDuration = (Math.random() * 3 + 4) + 's';
